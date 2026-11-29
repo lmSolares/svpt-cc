@@ -32,6 +32,7 @@ file(GLOB_RECURSE CORE_SOURCES
     "src/model/*.cpp"
     "src/verifiers/*.cpp"
     "src/presets/*.cpp"
+    "src/parsers/*.cpp"
 )
 
 add_library(cc_core STATIC ${CORE_SOURCES})

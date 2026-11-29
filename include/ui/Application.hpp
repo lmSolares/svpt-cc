@@ -7,7 +7,9 @@
 #include "model/logic/BooleanFormula.hpp"
 #include "ui/components/GraphCanvas.hpp"
 
+#include <array>
 #include <cstdint>
+#include <string>
 #include <unordered_map>
 #include <vector>
 
@@ -19,6 +21,7 @@ public:
   void render();
 
 private:
+  void syncEditorFromActiveGraph();
   void renderTheoryPanel(const model::ProblemDefinition &def);
   void renderInteractiveWorkspace(std::size_t problemIndex);
   void renderVerifierPanel(const model::VerificationResult &result);
@@ -34,11 +37,22 @@ private:
   float parameterB_{27.0f};
   bool showComplementGraph_{false};
 
+  int reachSourceIndex_{0};
+  int reachTargetIndex_{5};
+
+  std::array<char, 2048> adjListBuffer_{};
+  std::string graphParseError_;
+
   model::BooleanFormula satFormula_;
   std::unordered_map<std::size_t, bool> satAssignment_;
+  std::array<char, 1024> satFormulaBuffer_{};
+  std::string satParseError_;
 
   model::IntegerLinearProgram ilpProgram_;
   std::vector<std::int64_t> ilpVector_;
+  std::array<float, 2> ilpObjCoeffs_{3.0f, 2.0f};
+  std::array<float, 3> ilpRow1_{2.0f, 1.0f, 6.0f};
+  std::array<float, 3> ilpRow2_{1.0f, 2.0f, 6.0f};
 };
 
 } // namespace cc::ui
